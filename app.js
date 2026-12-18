@@ -91,6 +91,9 @@
  function article(id){
    const a=all().find(a=>a.id===id),out=$('content');if(!a){out.append(node('p','This article is not in the current collection. Open its news edition from Archive, or return Home.','empty'),link('Back to home','#home'));return;}
    const wrap=node('article','','article-view');wrap.append(link('← Back to '+sections[a.section],'#section/'+a.section,'breadcrumb'),node('div',a.tag,'kicker'),node('h1',a.title),node('p',a.summary,'standfirst'),node('p','Updated: '+a.date+' · '+Math.max(1,Math.ceil(a.blocks.reduce((n,b)=>n+b.text.split(/\s+/).length,0)/180))+' min read','article-meta'));
+   if(id==='ri-transformer-studio' && typeof mountTransformer==='function'){
+     const studio=node('div'); wrap.append(studio); mountTransformer(studio);
+   }
    const body=node('div','','article-body');for(const b of a.blocks){if(b.heading)body.append(node('h2',b.heading));if(a.format==='markdown')body.append(markdown(b.text));else body.append(node('p',b.text));if(b.code)body.append(node('pre',b.code));}wrap.append(body);
    const refs=node('div','','references');for(const s of a.sources){try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){const l=link(s.title+' ↗',u.href);l.target='_blank';l.rel='noopener noreferrer';refs.append(l);}}catch{}}
    if(refs.childNodes.length)wrap.append(refs);
