@@ -92,20 +92,25 @@
  // Give interview Q&A articles a distinct, navigable question-card hierarchy.
  // The reader's Markdown parser builds safe DOM nodes; this step never inserts HTML.
  function enhanceInterviewQuestions(root){
-   let card=null;
+   let card=null, answer=null;
    for(const el of Array.from(root.children)){
-     const heading=el.tagName==='H4' && /^(Q\d{2,3})\.\s*/.exec(el.textContent||'');
-     if(heading){
+     const found=el.tagName==='H4' ? /^(Q\d{2,3})\.\s*/.exec(el.textContent||'') : null;
+     if(found){
        card=node('section','','interview-question');
-       root.insertBefore(card,el);
-       card.append(node('div',heading[1],'interview-number'));
+       const qid='interview-'+found[1].toLowerCase();
+       el.id=qid;
+       card.setAttribute('aria-labelledby',qid);
        const first=el.firstChild;
-       if(first && first.nodeType===3) first.textContent=first.textContent.replace(/^Q\d{2,3}\.\s*/,'');
-       card.append(el);
+       if(first && first.nodeType===3)first.textContent=first.textContent.replace(/^Q\d{2,3}\.\s*/,'');
+       const header=node('div','','interview-qhead');
+       root.insertBefore(card,el);
+       header.append(node('span',found[1],'interview-qbadge'),el);
+       answer=node('div','','interview-answer');
+       card.append(header,answer);
        continue;
      }
-     if(card && /^H[1-3]$/.test(el.tagName)){card=null;continue;}
-     if(!card)continue;
+     if(card && /^H[1-3]$/.test(el.tagName)){card=null;answer=null;continue;}
+     if(!answer)continue;
      if(el.tagName==='P'){
        const label=el.firstElementChild;
        if(label && label.tagName==='STRONG'){
@@ -115,7 +120,7 @@
          else if(name==='interview trap')el.classList.add('interview-trap');
        }
      }
-     card.append(el);
+     answer.append(el);
    }
  }
  function article(id){

@@ -70,3 +70,86 @@
   .article-body.interview-body .interview-question h4{font-size:18px;}
   .article-body.interview-body .interview-question>p{font-size:15px;line-height:1.65;}
 }
+
+
+/* Interview study view v2: intentionally strong visual separation and semantic Q&A cards. */
+.article-body.interview-body h3{
+  margin:42px 0 18px;
+  padding:0 0 14px;
+  border-bottom:2px solid #c7d8e8;
+  font:750 22px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#133e65;
+}
+.article-body.interview-body .interview-question{
+  margin:20px 0 26px;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #bfcede;
+  border-radius:13px;
+  box-shadow:0 6px 19px rgba(16,52,89,.09);
+}
+.article-body.interview-body .interview-question .interview-qhead{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:18px 22px;
+  background:#eaf2fa;
+  border-bottom:1px solid #cbddea;
+}
+.article-body.interview-body .interview-question .interview-qbadge{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:47px;
+  border-radius:6px;
+  padding:7px 10px;
+  color:#fff;
+  background:#20578b;
+  font:800 13px/1.25 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.article-body.interview-body .interview-question .interview-qhead h4{
+  margin:1px 0 0;
+  padding:0;
+  font:750 18px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#16354f;
+  letter-spacing:-.2px;
+}
+.article-body.interview-body .interview-question .interview-answer{
+  padding:18px 23px 20px;
+}
+.article-body.interview-body .interview-answer>p{
+  margin:0 0 13px;
+  font-size:15.5px;
+  line-height:1.65;
+  white-space:normal;
+}
+.article-body.interview-body .interview-answer>p:last-child{margin-bottom:0}
+.article-body.interview-body .interview-answer>p strong{
+  font-weight:750;
+  color:#245b84;
+}
+.article-body.interview-body .interview-answer>.interview-points{
+  border-radius:7px;
+  background:#f0f6fb;
+  padding:12px 14px;
+  margin:15px 0;
+}
+.article-body.interview-body .interview-answer>.interview-trap{
+  border-left:4px solid #c78c37;
+  border-radius:0 7px 7px 0;
+  background:#fff5e5;
+  padding:12px 14px;
+  margin:14px 0 0;
+}
+.article-body.interview-body .interview-answer>.interview-trap strong{color:#80541f}
+@media(max-width:640px){
+  .article-body.interview-body h3{font-size:19px;margin:32px 0 15px}
+  .article-body.interview-body .interview-question{margin:16px 0 22px;border-radius:10px}
+  .article-body.interview-body .interview-question .interview-qhead{gap:10px;padding:14px}
+  .article-body.interview-body .interview-question .interview-qbadge{min-width:44px;font-size:12px}
+  .article-body.interview-body .interview-question .interview-qhead h4{font-size:17px}
+  .article-body.interview-body .interview-question .interview-answer{padding:16px}
+  .article-body.interview-body .interview-answer>p{font-size:15px;line-height:1.6}
+}
