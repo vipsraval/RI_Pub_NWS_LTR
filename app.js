@@ -62,7 +62,7 @@
  function validArticles(data){
    if(data?.schemaVersion!==2||!Array.isArray(data.articles)||data.articles.length>500)throw new Error('Unsupported article collection.');
    const ids=new Set();for(const a of data.articles){
-     if(!a||!short(a.id,150)||!/^[a-z0-9-]+$/.test(a.id)||ids.has(a.id)||!Object.hasOwn(sections,a.section)||!short(a.title,300)||!short(a.summary,2000)||!short(a.tag,200)||!short(a.date,40)||!Array.isArray(a.blocks)||a.blocks.length>40||!a.blocks.every(b=>b&&short(b.heading,200)&&short(b.text,100000)&&(!b.code||short(b.code)))||!Array.isArray(a.sources)||a.sources.length>10||!a.sources.every(s=>s&&short(s.title,200)&&short(s.url,2000)))throw new Error('An article has an invalid format.');ids.add(a.id);
+     if(!a||!short(a.id,150)||!/^[a-z0-9-]+$/.test(a.id)||ids.has(a.id)||!Object.hasOwn(sections,a.section)||!short(a.title,300)||!short(a.summary,2000)||!short(a.tag,200)||!short(a.date,40)||!Array.isArray(a.blocks)||a.blocks.length>40||!a.blocks.every(b=>b&&short(b.heading,200)&&short(b.text,100000)&&(!b.code||short(b.code)))||!Array.isArray(a.sources)||a.sources.length>100||!a.sources.every(s=>s&&short(s.title,200)&&short(s.url,2000)))throw new Error('Content validation failed for article '+(short(a?.id,150)?a.id:'at position '+(ids.size+1))+'. GitHub access succeeded; the article data needs correction.');ids.add(a.id);
    }
    return data;
  }
@@ -137,4 +137,5 @@
  updateToday();setInterval(updateToday,30000);
  restoreToken();busy(false);status('Ready. Your content loads directly from your private repository.');
 })();
+
 
