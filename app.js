@@ -88,13 +88,43 @@
    }out.append(grid);
  }
  function section(key){const out=$('content');out.append(heading(sections[key]));out.append(node('p',descriptions[key],'section-intro'));const grid=node('div','','article-grid');all().filter(a=>a.section===key).forEach(a=>grid.append(card(a)));out.append(grid);}
+
+ // Give interview Q&A articles a distinct, navigable question-card hierarchy.
+ // The reader's Markdown parser builds safe DOM nodes; this step never inserts HTML.
+ function enhanceInterviewQuestions(root){
+   let card=null;
+   for(const el of Array.from(root.children)){
+     const heading=el.tagName==='H4' && /^(Q\d{2,3})\.\s*/.exec(el.textContent||'');
+     if(heading){
+       card=node('section','','interview-question');
+       root.insertBefore(card,el);
+       card.append(node('div',heading[1],'interview-number'));
+       const first=el.firstChild;
+       if(first && first.nodeType===3) first.textContent=first.textContent.replace(/^Q\d{2,3}\.\s*/,'');
+       card.append(el);
+       continue;
+     }
+     if(card && /^H[1-3]$/.test(el.tagName)){card=null;continue;}
+     if(!card)continue;
+     if(el.tagName==='P'){
+       const label=el.firstElementChild;
+       if(label && label.tagName==='STRONG'){
+         const name=(label.textContent||'').trim().replace(/:$/,'').toLowerCase();
+         if(name==='concept')el.classList.add('interview-concept');
+         else if(name==='key points'||name==='remember')el.classList.add('interview-points');
+         else if(name==='interview trap')el.classList.add('interview-trap');
+       }
+     }
+     card.append(el);
+   }
+ }
  function article(id){
    const a=all().find(a=>a.id===id),out=$('content');if(!a){out.append(node('p','This article is not in the current collection. Open its news edition from Archive, or return Home.','empty'),link('Back to home','#home'));return;}
    const wrap=node('article','','article-view');wrap.append(link('← Back to '+sections[a.section],'#section/'+a.section,'breadcrumb'),node('div',a.tag,'kicker'),node('h1',a.title),node('p',a.summary,'standfirst'),node('p','Updated: '+a.date+' · '+Math.max(1,Math.ceil(a.blocks.reduce((n,b)=>n+b.text.split(/\s+/).length,0)/180))+' min read','article-meta'));
    if(id==='ri-transformer-studio' && typeof mountTransformer==='function'){
      const studio=node('div'); wrap.append(studio); mountTransformer(studio);
    }
-   const body=node('div','','article-body');for(const b of a.blocks){if(b.heading)body.append(node('h2',b.heading));if(a.format==='markdown')body.append(markdown(b.text));else body.append(node('p',b.text));if(b.code)body.append(node('pre',b.code));}wrap.append(body);
+   const body=node('div','','article-body');if(a.section==='interview')body.classList.add('interview-body');for(const b of a.blocks){if(b.heading)body.append(node('h2',b.heading));if(a.format==='markdown'){const rendered=markdown(b.text);if(a.section==='interview')enhanceInterviewQuestions(rendered);body.append(rendered);}else body.append(node('p',b.text));if(b.code)body.append(node('pre',b.code));}wrap.append(body);
    const refs=node('div','','references');for(const s of a.sources){try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){const l=link(s.title+' ↗',u.href);l.target='_blank';l.rel='noopener noreferrer';refs.append(l);}}catch{}}
    if(refs.childNodes.length)wrap.append(refs);
    const siblings=all().filter(x=>x.section===a.section),i=siblings.findIndex(x=>x.id===a.id),bottom=node('div','','article-bottom');bottom.append(link('← '+sections[a.section],'#section/'+a.section));if(siblings[i+1])bottom.append(link('Next article →',articleURL(siblings[i+1])));wrap.append(bottom);out.append(wrap);document.title=a.title+' | Raval Intelligence';

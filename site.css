@@ -5,3 +5,68 @@
 .featured-library{margin:20px 0 32px;padding:20px 24px;background:#eef2f6;border-left:4px solid #23456d}.featured-library>h2{font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase}.featured-library .headline{border:0;padding:12px 0 0}
 
 .knowledge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}.knowledge-section{padding:24px;border:1px solid #d8dfe6;border-top:4px solid #345478;background:#fff}.knowledge-section:nth-child(2){border-top-color:#4d8378}.knowledge-section:nth-child(3){border-top-color:#b57c38}.knowledge-section:nth-child(4){border-top-color:#8e6597}.knowledge-section>h2{margin:0 0 12px}.article-body table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;margin:20px 0}.article-body th,.article-body td{border:1px solid #d3dbe3;padding:8px 12px;text-align:left}.article-body blockquote{border-left:3px solid #476482;margin:20px 0;padding-left:18px}.article-body code{background:#eef1f5;padding:2px 4px;overflow-wrap:anywhere}.article-body pre code{background:transparent;padding:0}.article-body pre{white-space:pre;overflow:auto}.article-body a{color:#23558a;text-decoration:underline}@media(max-width:700px){.knowledge-grid{grid-template-columns:1fr}.knowledge-section{padding:18px}}
+
+
+/* Interview study layout: grouped question cards and readable answer hierarchy.
+   Scoped to interview articles, leaving AI/AWS/exam/library articles unchanged. */
+.article-body.interview-body h3{
+  margin:38px 0 18px;
+  padding:0 0 11px;
+  border-bottom:2px solid #d7e2ec;
+  font:700 22px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#183a56;
+}
+.article-body.interview-body .interview-question{
+  margin:16px 0 24px;
+  padding:24px 26px;
+  background:#fff;
+  border:1px solid #dce6ed;
+  border-left:4px solid #356f9f;
+  border-radius:12px;
+  box-shadow:0 4px 17px rgba(17,45,70,.055);
+}
+.article-body.interview-body .interview-number{
+  font:800 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:1.5px;
+  color:#356f9f;
+  margin:0 0 7px;
+}
+.article-body.interview-body .interview-question h4{
+  color:#172f43;
+  font:730 20px/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  letter-spacing:-.25px;
+  margin:0 0 16px;
+}
+.article-body.interview-body .interview-question>p{
+  font-size:15.5px;
+  line-height:1.75;
+  white-space:normal;
+  margin:12px 0;
+}
+.article-body.interview-body .interview-question>p strong{
+  color:#234c70;
+  font-weight:750;
+}
+.article-body.interview-body .interview-question>.interview-concept{
+  margin-top:0;
+}
+.article-body.interview-body .interview-question>.interview-points{
+  border-top:1px solid #e7edf2;
+  padding-top:12px;
+}
+.article-body.interview-body .interview-question>.interview-trap{
+  background:#fff8ef;
+  border-left:3px solid #c18b42;
+  border-radius:0 7px 7px 0;
+  margin:15px 0 0;
+  padding:12px 14px;
+}
+.article-body.interview-body .interview-question>.interview-trap strong{
+  color:#885c24;
+}
+@media(max-width:640px){
+  .article-body.interview-body h3{font-size:19px;margin-top:30px;}
+  .article-body.interview-body .interview-question{padding:18px;margin:14px 0 19px;border-radius:9px;}
+  .article-body.interview-body .interview-question h4{font-size:18px;}
+  .article-body.interview-body .interview-question>p{font-size:15px;line-height:1.65;}
+}
