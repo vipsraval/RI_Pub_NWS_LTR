@@ -153,3 +153,28 @@
   .article-body.interview-body .interview-question .interview-answer{padding:16px}
   .article-body.interview-body .interview-answer>p{font-size:15px;line-height:1.6}
 }
+
+
+/* Verbal Interview: dark listening player within the private article reader. */
+.verbal-player{background:radial-gradient(circle at 20% 0,#203f5e,#102037 72%);color:#ecf8ff;border:1px solid #3f5870;border-radius:18px;margin:20px 0 30px;padding:24px;box-shadow:0 9px 30px rgba(8,36,61,.16);font:15px/1.6 system-ui,-apple-system,sans-serif}
+.verbal-player .verbal-eyebrow{letter-spacing:1.6px;font-size:11px;color:#86cffb;font-weight:800}
+.verbal-player h2{font:750 27px/1.25 system-ui,sans-serif;color:#f2faff;margin:8px 0 9px}
+.verbal-player .verbal-lead{color:#c7dcea;margin:0 0 17px}
+.verbal-player .verbal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.verbal-player label{font-size:13px;font-weight:700;color:#d8ecf9;display:block}
+.verbal-player label>select{margin-top:6px}
+.verbal-player select{width:100%;background:#102337;color:#f3faff;border:1px solid #5a7992;border-radius:8px;min-height:44px;padding:9px;font:14px system-ui,sans-serif}
+.verbal-player .verbal-set-caption{background:#20384f;border:1px solid #46637b;border-radius:8px;color:#b8d8e9;display:flex;align-items:center;padding:12px 15px;font-size:13px}
+.verbal-player .verbal-speed{margin:18px 0 12px}
+.verbal-player .verbal-speed span{color:#8be0cb;padding-left:7px}
+.verbal-player input[type=range]{width:100%;accent-color:#5cb8ea;cursor:pointer;margin:8px 0 0}
+.verbal-player .verbal-controls{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0 12px}
+.verbal-player button{font:700 14px system-ui,sans-serif;border:1px solid #63829a;background:#294661;color:#ebf8ff;border-radius:9px;min-height:44px;padding:10px 14px}
+.verbal-player button.verbal-start{background:#65c5ef;border-color:#65c5ef;color:#082439}
+.verbal-player button:disabled{opacity:.4}
+.verbal-player .verbal-status{background:#0e1e30;border-radius:9px;padding:12px 15px;color:#ceeaff;min-height:48px;font-size:13px}
+.verbal-player .verbal-current{border-left:4px solid #70c7ef;background:#0d1c2e;border-radius:8px;padding:14px 16px;margin-top:14px}
+.verbal-player .verbal-who{font-size:11px;font-weight:800;letter-spacing:1.5px;color:#91e2d0}
+.verbal-player .verbal-current p{color:#edf9ff;font:16px/1.6 system-ui,sans-serif;margin:8px 0 0;white-space:normal}
+.verbal-player .verbal-foot{color:#aac6d9;font-size:12px;margin:15px 0 0}
+@media(max-width:650px){.verbal-player{padding:17px;border-radius:12px}.verbal-player .verbal-grid{grid-template-columns:1fr;gap:10px}.verbal-player .verbal-controls button{flex:1}.verbal-player h2{font-size:23px}}

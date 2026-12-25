@@ -41,6 +41,7 @@
  function status(message){$('login-status').textContent=message;$('reader-status').textContent=message;}
  function busy(on){$('open').disabled=on;$('open').textContent=on?'Opening…':'Open reading room →';$('refresh').disabled=on;}
  function lock(message='Reader locked. Enter your token to continue.'){
+   if(typeof window.stopVerbalPlayback==='function')window.stopVerbalPlayback();
    generation++;controller?.abort();controller=null;token='';state=null;archiveDate='';clearTimeout(idleTimer);
    $('token').value='';$('token').type='password';$('show-token').textContent='Show';$('show-token').setAttribute('aria-pressed','false');
    $('reader').hidden=true;$('signin').hidden=false;for(const id of ['content','tabs','footer-brand','heading-date','edition-info'])$(id).replaceChildren();
@@ -129,12 +130,14 @@
    if(id==='ri-transformer-studio' && typeof mountTransformer==='function'){
      const studio=node('div'); wrap.append(studio); mountTransformer(studio);
    }
+   if(id==='verbal-interview-listening'&&typeof window.mountVerbalPlayer==='function')wrap.append(window.mountVerbalPlayer(a));
    const body=node('div','','article-body');if(a.section==='interview')body.classList.add('interview-body');for(const b of a.blocks){if(b.heading)body.append(node('h2',b.heading));if(a.format==='markdown'){const rendered=markdown(b.text);if(a.section==='interview')enhanceInterviewQuestions(rendered);body.append(rendered);}else body.append(node('p',b.text));if(b.code)body.append(node('pre',b.code));}wrap.append(body);
    const refs=node('div','','references');for(const s of a.sources){try{const u=new URL(s.url);if(u.protocol==='https:'&&!u.username&&!u.password){const l=link(s.title+' ↗',u.href);l.target='_blank';l.rel='noopener noreferrer';refs.append(l);}}catch{}}
    if(refs.childNodes.length)wrap.append(refs);
    const siblings=all().filter(x=>x.section===a.section),i=siblings.findIndex(x=>x.id===a.id),bottom=node('div','','article-bottom');bottom.append(link('← '+sections[a.section],'#section/'+a.section));if(siblings[i+1])bottom.append(link('Next article →',articleURL(siblings[i+1])));wrap.append(bottom);out.append(wrap);document.title=a.title+' | Raval Intelligence';
  }
  function route(focus=false){
+   if(typeof window.stopVerbalPlayback==='function')window.stopVerbalPlayback();
    if(!state)return;const out=$('content');out.replaceChildren();document.title='Raval Intelligence';const hash=location.hash||'#home';
    for(const a of $('tabs').children)a.removeAttribute('aria-current');
    const query=$('search').value.trim().toLowerCase();
